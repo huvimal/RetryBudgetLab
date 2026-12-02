@@ -1,0 +1,50 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>RetryBudgetLab</title><style>body{font:16px system-ui;background:#0c1524;color:#ecf4ff;max-width:1100px;margin:40px auto;padding:24px}h1{font-size:40px}p{line-height:1.6;color:#bfd0df}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#14283b;border-radius:16px;padding:24px}strong{color:#58e0b8}</style><h1>RetryBudgetLab</h1><p><strong>Measured local experiment</strong> · 2026-12-02T08:05:00Z</p><p>Bounded retry/backoff state-machine simulation with fixed half-second attempts. No actual HTTP transport, jitter experiment or external side effects.</p><pre>{
+  &quot;cases&quot;: [
+    {
+      &quot;name&quot;: &quot;transient&quot;,
+      &quot;result&quot;: {
+        &quot;attempts&quot;: [
+          &quot;transient&quot;,
+          &quot;transient&quot;,
+          &quot;success&quot;
+        ],
+        &quot;elapsed_simulated&quot;: 2.1,
+        &quot;success&quot;: true
+      }
+    },
+    {
+      &quot;name&quot;: &quot;tight_deadline&quot;,
+      &quot;result&quot;: {
+        &quot;attempts&quot;: [
+          &quot;transient&quot;
+        ],
+        &quot;elapsed_simulated&quot;: 0.5,
+        &quot;success&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;permanent&quot;,
+      &quot;result&quot;: {
+        &quot;attempts&quot;: [
+          &quot;permanent&quot;
+        ],
+        &quot;elapsed_simulated&quot;: 0.5,
+        &quot;success&quot;: false
+      }
+    },
+    {
+      &quot;name&quot;: &quot;no_budget&quot;,
+      &quot;result&quot;: {
+        &quot;attempts&quot;: [],
+        &quot;elapsed_simulated&quot;: 0.0,
+        &quot;success&quot;: false
+      }
+    }
+  ],
+  &quot;checks&quot;: [
+    &quot;Permanent failure never retried&quot;,
+    &quot;Insufficient deadline prevents attempt&quot;,
+    &quot;Transient sequence recovers within budget&quot;
+  ],
+  &quot;scope&quot;: &quot;Bounded retry/backoff state-machine simulation with fixed half-second attempts. No actual HTTP transport, jitter experiment or external side effects.&quot;
+}</pre><p>Authored small fixtures unless explicitly stated otherwise. Inspect errors, assumptions and limitations before sharing. No automatic external actions.</p></html>

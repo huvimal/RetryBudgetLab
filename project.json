@@ -1,0 +1,12 @@
+{
+  "number": 72,
+  "name": "RetryBudgetLab",
+  "short": "Bounded retry mechanics",
+  "summary": "Exercise retryable versus permanent failures under explicit attempt and deadline budgets.",
+  "scope": "Bounded retry/backoff state-machine simulation with fixed half-second attempts. No actual HTTP transport, jitter experiment or external side effects.",
+  "skills": [
+    "Python",
+    "Data Processing",
+    "Software Testing"
+  ]
+}

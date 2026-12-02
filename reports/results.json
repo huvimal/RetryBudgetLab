@@ -1,0 +1,77 @@
+{
+  "project": "RetryBudgetLab",
+  "number": 72,
+  "status": "local_run_passed",
+  "timestamp_utc": "2026-12-02T08:05:00Z",
+  "duration_seconds": 0.14290928840637207,
+  "python": "3.11.9",
+  "platform": "Windows-10-10.0.26300-SP0",
+  "dependencies": {
+    "numpy": "2.4.6",
+    "Pillow": "13.0.0",
+    "torch": "2.10.0+cpu",
+    "transformers": "4.57.6",
+    "onnx": "1.23.2",
+    "onnxruntime": "1.32.0",
+    "mcp": "2.3.0"
+  },
+  "source_sha256": {
+    "common.py": "f195b9f74b106fc8deb5aa2d5f220ffc308c53f4491f5b698328a393827f0702",
+    "experiment.py": "1c13a705088472958ffc5e2ee715e6c8945b957eb8055f1115f3c1c66b6eeeb3",
+    "project.json": "1353de7878e872edbfbcfe97484c9453c56a8392e928f54e9890695be4d2e023",
+    "requirements.txt": "33eb232b2ead4ffff0e3b1256e457b26477d2ea6eded746b44a2bbcb53463814",
+    "run.py": "87dce0e01f672499c6cf59c0de271ece93cb7a6f260c8d68ef9b6aa5a8698110"
+  },
+  "result": {
+    "cases": [
+      {
+        "name": "transient",
+        "result": {
+          "attempts": [
+            "transient",
+            "transient",
+            "success"
+          ],
+          "elapsed_simulated": 2.1,
+          "success": true
+        }
+      },
+      {
+        "name": "tight_deadline",
+        "result": {
+          "attempts": [
+            "transient"
+          ],
+          "elapsed_simulated": 0.5,
+          "success": false
+        }
+      },
+      {
+        "name": "permanent",
+        "result": {
+          "attempts": [
+            "permanent"
+          ],
+          "elapsed_simulated": 0.5,
+          "success": false
+        }
+      },
+      {
+        "name": "no_budget",
+        "result": {
+          "attempts": [],
+          "elapsed_simulated": 0.0,
+          "success": false
+        }
+      }
+    ],
+    "checks": [
+      "Permanent failure never retried",
+      "Insufficient deadline prevents attempt",
+      "Transient sequence recovers within budget"
+    ],
+    "scope": "Bounded retry/backoff state-machine simulation with fixed half-second attempts. No actual HTTP transport, jitter experiment or external side effects."
+  },
+  "models_used": [],
+  "publication_note": "Local fixture checks passed, not independent validation or user approval. Review this run before publishing."
+}
